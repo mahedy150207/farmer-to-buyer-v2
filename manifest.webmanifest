@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "কৃষি বাজার — Farmer-to-Buyer Marketplace",
+  "short_name": "কৃষি বাজার",
+  "description": "কৃষকের কাছ থেকে সরাসরি ফসল কিনুন ও বিক্রি করুন।",
+  "lang": "bn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f2",
+  "theme_color": "#146c38",
+  "icons": [
+    {
+      "src": "./images/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

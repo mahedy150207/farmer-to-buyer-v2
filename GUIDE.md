@@ -53,17 +53,31 @@ krishi-bazar/
      SUPABASE_ANON_KEY: "eyJhbGciOi..."
    };
    ```
+   PostgreSQL connection URI বা database password এখানে দেবেন না—ব্রাউজার অ্যাপটি Supabase API URL ও anon/publishable key ব্যবহার করে। Database password প্রকাশ পেয়ে থাকলে Supabase Dashboard থেকে সেটি reset করুন।
 5. **Authentication → Providers → Email**: টেস্টের সময় "Confirm email" বন্ধ রাখলে সরাসরি লগইন হবে। লাইভে দেওয়ার আগে চালু করুন।
 
 ### ধাপ ৩ — নিজেকে অ্যাডমিন বানান
-1. সাইটে একটি ক্রেতা অ্যাকাউন্ট খুলুন (নিজের ইমেইলে)।
+1. Supabase Dashboard → **Authentication → Users → Add user** এ গিয়ে `admon@farmerport.com` ইমেইলে একটি Auth user তৈরি করুন। এখানে নতুন, unique password দিন—চ্যাটে শেয়ার করা password ব্যবহার করবেন না।
 2. Supabase SQL Editor এ চালান:
    ```sql
-   update public.profiles set role='admin'
-   where id = (select id from auth.users where email='আপনার@email.com');
+   begin;
+   alter table public.profiles disable trigger protect_profile;
+
+   insert into public.profiles (id, full_name, phone, role, district)
+   select id, 'Project Admin', null, 'admin', 'ঢাকা'
+   from auth.users
+   where lower(email) = lower('admon@farmerport.com')
+   on conflict (id) do update
+     set full_name = excluded.full_name,
+         role = 'admin',
+         district = excluded.district
+   returning id, full_name, role, district;
+
+   alter table public.profiles enable trigger protect_profile;
+   commit;
    ```
-3. লগইন করে `admin.html` এ যান।
-   (নিরাপত্তার জন্য সাইট থেকে কেউ নিজেকে অ্যাডমিন বানাতে পারে না।)
+3. returned row-তে `role` admin দেখালে নতুন password দিয়ে লগইন করে `admin.html` এ যান। কোনো row না এলে আগে Auth user তৈরি হয়েছে কি না দেখুন।
+   (অ্যাডমিন role শুধু Supabase Dashboard-এর SQL Editor থেকে দিন; সাইটের সাধারণ user নিজেকে admin করতে পারবে না।)
 
 ### ধাপ ৪ — টেস্ট করুন
 1. একটি কৃষক অ্যাকাউন্ট খুলে `farmer.html` এ ছবিসহ বিজ্ঞাপন দিন।
@@ -75,6 +89,11 @@ krishi-bazar/
 - **Netlify:** https://app.netlify.com/drop এ `krishi-bazar` ফোল্ডারটি ড্র্যাগ করে ছাড়ুন। লিংক পেয়ে যাবেন।
 - নিজের ডোমেইন (যেমন `.com.bd`/`.com`) পরে Netlify Domain settings এ যুক্ত করা যায়।
 - Supabase → Authentication → URL Configuration এ আপনার লাইভ লিংক Site URL হিসেবে দিন।
+
+### PWA — ইনস্টল ও অফলাইন
+- সাইট HTTPS-এ চালু হলে Chrome/Edge-এ **অ্যাপ ইনস্টল করুন** বোতাম বা ব্রাউজারের ইনস্টল অপশন থেকে ইনস্টল করা যাবে। `localhost`-এও ডেভেলপমেন্টের সময় পরীক্ষা করা যায়।
+- সার্ভিস ওয়ার্কার পেজ, স্টাইল, স্ক্রিপ্ট ও স্থানীয় ছবিগুলো ক্যাশ করে; আগে একবার লোড হওয়া সাইট অফলাইনে খুলতে সাহায্য করে।
+- Supabase লগইন, অর্ডার ও লাইভ ডেটার জন্য ইন্টারনেট লাগবে। `file://` দিয়ে খোলা HTML-এ PWA/অফলাইন ক্যাশ কাজ করবে না।
 
 ## ৪. মূল কোড কীভাবে কাজ করে
 
