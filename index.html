@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmer-to-Buyer Agricultural Marketplace — কৃষকের ফসল, সরাসরি আপনার কাছে</title>
+  <meta name="description" content="মধ্যস্বত্বভোগী ছাড়াই বাংলাদেশের কৃষকের কাছ থেকে সরাসরি সবজি, ফল, মাছ, মাংস ও শস্য কিনুন ও বিক্রি করুন।">
+  <meta name="theme-color" content="#146c38">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- ===== ১. হিরো (ব্যাকগ্রাউন্ড: images/hero-farmer.jpg) ===== -->
+<section class="hero v2">
+  <div class="container hero-c">
+    <span class="badge">🤝 মধ্যস্বত্বভোগী নেই · সরাসরি কৃষকের কাছ থেকে</span>
+    <h1>মাঝখানে <em>কোনো আড়তদার নয়</em></h1>
+    <p class="lead">যাচাইকৃত কৃষকের শাকসবজি, ফলমূল, মাছ, মাংস ও শস্য — ৬৪ জেলা থেকে সরাসরি আপনার কাছে, ন্যায্য দামে।</p>
+    <div class="photo-chips" id="heroChips"></div>
+    <div class="hero-actions">
+      <a href="./market.html" class="btn btn-amber">ফসল কিনুন →</a>
+      <a href="./login.html?role=farmer" class="btn btn-glass">ফসল বিক্রি করুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ২. সার্চ ===== -->
+<div class="container">
+  <form class="searchbar" id="heroSearch">
+    <label class="field">🔍<input name="q" placeholder="কী কিনতে চান? (যেমন: আলু, ইলিশ, দেশি মুরগি)"></label>
+    <label class="field"><img class="pin" src="./images/pin.png" alt=""><select name="district" id="hsDistrict"></select></label>
+    <div class="field cdrop" id="hsCatBox">
+      <input type="hidden" name="category" id="hsCat" value="">
+      <button type="button" class="cd-btn" id="cdBtn" aria-haspopup="listbox" aria-expanded="false"><span class="cd-cur" id="cdLabel"></span><span class="cd-arrow">▾</span></button>
+      <ul class="cd-list" id="cdList" role="listbox" hidden></ul>
+    </div>
+    <button class="btn btn-primary" type="submit">খুঁজুন</button>
+  </form>
+  <div class="pop">জনপ্রিয়:
+    <a href="./market.html?q=আলু">আলু</a><a href="./market.html?q=টমেটো">টমেটো</a><a href="./market.html?category=fish">মাছ</a><a href="./market.html?category=meat">মাংস</a><a href="./market.html?q=আম">আম</a><a href="./market.html?q=চাল">চাল</a>
+  </div>
+</div>
+
+<!-- ===== ৩. ক্যাটাগরি ===== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">ক্যাটাগরি অনুযায়ী দেখুন</h2><p class="section-sub">শাকসবজি, মাছ, মাংস, ফল ও আরও অনেক কিছু</p></div></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<!-- ===== ৪. আজকের সেরা ফসল ===== -->
+<section class="section reveal" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 class="section-title">আজকের সেরা ফসল</h2><p class="section-sub">কৃষকদের সর্বশেষ বিজ্ঞাপন, সরাসরি মাঠ ও খামার থেকে</p></div>
+      <a href="./market.html" class="btn btn-ghost">সব ফসল দেখুন →</a>
+    </div>
+    <div class="grid" id="latest"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </div>
+</section>
+
+<!-- ===== ৫. বাজারদর ===== -->
+<section class="section reveal" id="prices" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">📊 আজকের বাজারদর</h2><p class="section-sub">ন্যায্য দাম ঠিক করতে কৃষক ও ক্রেতা উভয়ের সহায়ক তথ্য</p></div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ফসল</th><th>বাজার</th><th>দর</th><th>হালনাগাদ</th></tr></thead>
+      <tbody id="priceBody"><tr><td colspan="4">লোড হচ্ছে…</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ===== ৬. কৃষি পরামর্শ ===== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">কৃষকের জন্য দৈনিক পরামর্শ</h2><p class="section-sub">সাধারণ মৌসুমি পরামর্শ (আবহাওয়া দেখে সিদ্ধান্ত নিন)</p></div></div>
+    <div class="advice">
+      <div class="adv"><div class="ic">💧</div><h3>সেচ</h3><p class="section-sub">মাটির আর্দ্রতা দেখে সকাল বা বিকেলে সেচ দিলে পানির অপচয় কমে।</p><div class="do">করণীয়: মাটি শুকনো হলেই হালকা সেচ</div></div>
+      <div class="adv"><div class="ic">🌬️</div><h3>স্প্রে</h3><p class="section-sub">বাতাস কম ও বৃষ্টির সম্ভাবনা না থাকলে স্প্রে সবচেয়ে কার্যকর।</p><div class="do">করণীয়: সকাল ৮টার আগে বা বিকেল ৪টার পর</div></div>
+      <div class="adv"><div class="ic">🌾</div><h3>ফসল তোলা ও শুকানো</h3><p class="section-sub">রোদেলা দিনে ফসল তুলে শুকালে পচন ও মান নষ্ট কম হয়।</p><div class="do">করণীয়: তুলেই ছায়াযুক্ত স্থানে বাছাই করুন</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ৭. যাচাইকৃত কৃষক ===== -->
+<section class="section reveal" id="farmers" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">সক্রিয় কৃষক</h2><p class="section-sub">যাদের ফসল এখন বিক্রির জন্য আছে</p></div><a class="btn btn-ghost" href="./market.html">সব বিজ্ঞাপন →</a></div>
+    <div class="farmers" id="farmerList"></div>
+  </div>
+</section>
+
+<!-- ===== ৮. আমাদের কাজ ===== -->
+<section class="section reveal" id="about" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">কীভাবে কাজ করে</h2><p class="section-sub">কৃষক ও ক্রেতার মাঝে সরাসরি সেতু</p></div></div>
+    <div class="work">
+      <div class="wcard"><div class="wimg"><img src="./images/about/farmer.jpg" alt="কৃষক বিজ্ঞাপন দিচ্ছেন" loading="lazy"></div><div class="t"><h3>১. কৃষক বিজ্ঞাপন দেন</h3><p>ছবি, পরিমাণ, দাম ও এলাকা দিয়ে মিনিটেই পোস্ট করুন।</p></div></div>
+      <div class="wcard"><div class="wimg"><img src="./images/about/market.jpg" alt="ক্রেতা খুঁজে নিচ্ছেন" loading="lazy"></div><div class="t"><h3>২. ক্রেতা খুঁজে নেন</h3><p>জেলা, ফসল, দাম ও পরিমাণ দিয়ে ফিল্টার করুন।</p></div></div>
+      <div class="wcard"><div class="wimg"><img src="./images/about/deal.jpg" alt="দরদাম ও হ্যান্ডশেক" loading="lazy"></div><div class="t"><h3>৩. দরদাম ও অর্ডার</h3><p>কৃষকের সাথে সরাসরি কথা বলে দাম ঠিক করুন।</p></div></div>
+      <div class="wcard"><div class="wimg"><img src="./images/about/delivery.jpg" alt="ট্রাকে পরিবহন" loading="lazy"></div><div class="t"><h3>৪. ট্র্যাক ও গ্রহণ</h3><p>অর্ডারের অবস্থা ড্যাশবোর্ডে দেখুন।</p></div></div>
+    </div>
+    <div class="trust" style="margin-top:28px"><div><b>০%</b>কমিশন</div><div><b>৬৪</b>জেলার লক্ষ্য</div><div><b>✔</b>যাচাইকৃত কৃষক</div><div><b>১০০%</b>সরাসরি যোগাযোগ</div></div>
+  </div>
+</section>
+
+<!-- ===== ৯. বিক্রেতা CTA ===== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="cta">
+      <div><h2>আপনি কি কৃষক বা খামারি?</h2><p style="opacity:.95;margin-top:6px">বিনামূল্যে অ্যাকাউন্ট খুলুন, নিজের ফসল, মাছ বা মাংসের দাম নিজেই ঠিক করুন।</p></div>
+      <a class="btn" style="background:#fff;color:var(--amber-dark)" href="./login.html?role=farmer">এখনই নিবন্ধন করুন →</a>
+    </div>
+  </div>
+</section>
+
+<script src="./js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/home.js"></script>
+</body>
+</html>

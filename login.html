@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>লগইন / নিবন্ধন — কৃষি বাজার</title>
+  <meta name="theme-color" content="#146c38">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div class="container" style="max-width:520px;padding-top:40px;padding-bottom:40px">
+  <div class="form-card">
+    <div class="seg"><button id="tabLogin" class="on">লগইন</button><button id="tabReg">নতুন নিবন্ধন</button></div>
+
+    <!-- লগইন ফর্ম -->
+    <form id="loginForm">
+      <div class="fg"><label>ইমেইল</label><input class="input" type="email" name="email" required autocomplete="email"></div>
+      <div class="fg"><label>পাসওয়ার্ড</label><input class="input" type="password" name="password" required minlength="6" autocomplete="current-password"></div>
+      <button class="btn btn-primary btn-block" type="submit">লগইন করুন</button>
+    </form>
+
+    <!-- নিবন্ধন ফর্ম -->
+    <form id="regForm" hidden>
+      <div class="fg"><label>আপনি কে?</label>
+        <div class="seg" style="margin:0" id="roleSeg">
+          <button type="button" data-role="farmer" class="on">👨‍🌾 আমি কৃষক</button>
+          <button type="button" data-role="buyer">🛒 আমি ক্রেতা</button>
+        </div></div>
+      <div class="fg"><label>পুরো নাম</label><input class="input" name="full_name" required></div>
+      <div class="row2">
+        <div class="fg"><label>মোবাইল নম্বর</label><input class="input" name="phone" inputmode="numeric" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" required></div>
+        <div class="fg"><label>জেলা</label><select class="input" name="district" id="regDist" required></select></div>
+      </div>
+      <div class="fg"><label>ইমেইল</label><input class="input" type="email" name="email" required></div>
+      <div class="fg"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input class="input" type="password" name="password" minlength="6" required autocomplete="new-password"></div>
+      <button class="btn btn-primary btn-block" type="submit">অ্যাকাউন্ট খুলুন</button>
+    </form>
+  </div>
+</div>
+
+<script src="./js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/auth.js"></script>
+</body>
+</html>

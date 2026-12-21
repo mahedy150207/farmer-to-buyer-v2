@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>কৃষক ড্যাশবোর্ড — Farmer-to-Buyer Agricultural Marketplace</title>
+  <meta name="theme-color" content="#146c38">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div class="container dash">
+  <aside class="side" id="side">
+    <button data-tab="new" class="on">➕ নতুন বিজ্ঞাপন</button>
+    <button data-tab="mine">📦 আমার বিজ্ঞাপন</button>
+    <button data-tab="orders">🧾 আসা অর্ডার <span id="pendBadge"></span></button>
+    <button data-tab="prices">📊 বাজারদর</button>
+    <button data-tab="profile">👤 প্রোফাইল ও পেমেন্ট</button>
+  </aside>
+  <main>
+    <div class="stats" id="stats"></div>
+
+    <section id="tab-new">
+      <div class="form-card">
+        <h2 style="margin-bottom:18px">নতুন ফসলের বিজ্ঞাপন</h2>
+        <form id="cropForm">
+          <div class="row2">
+            <div class="fg"><label>ফসলের নাম *</label><input class="input" name="name" required placeholder="যেমন: লাল আলু"></div>
+            <div class="fg"><label>ক্যাটাগরি *</label><select class="input" name="category" id="cCat" required></select></div>
+          </div>
+          <div class="row2">
+            <div class="fg"><label>পরিমাণ *</label><input class="input num" type="number" name="quantity" min="1" step="any" required></div>
+            <div class="fg"><label>একক *</label><select class="input" name="unit" id="cUnit"></select></div>
+          </div>
+          <div class="row2">
+            <div class="fg"><label>প্রত্যাশিত দাম (৳ প্রতি একক) *</label><input class="input num" type="number" name="price" min="1" step="any" required><span class="hint" id="priceHint"></span></div>
+            <div class="fg"><label>জেলা *</label><select class="input" name="district" id="cDist" required></select></div>
+          </div>
+          <div class="fg"><label>উপজেলা / গ্রাম</label><input class="input" name="upazila"></div>
+          <div class="fg"><label>বিবরণ</label><textarea class="input" name="description" placeholder="ফসলের মান, কবে তোলা, কীভাবে চাষ করা — লিখুন"></textarea></div>
+          <div class="fg"><label>ফসলের ছবি</label>
+            <label class="upload" id="dropZone">📷 ছবি বেছে নিন বা তুলুন
+              <input type="file" name="photo" accept="image/*" hidden id="photoInput"><div id="preview"></div></label></div>
+          <button class="btn btn-primary" type="submit">বিজ্ঞাপন প্রকাশ করুন</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-mine" hidden><h2 style="margin-bottom:16px">আমার বিজ্ঞাপন</h2><div id="mineList"></div></section>
+    <section id="tab-orders" hidden><h2 style="margin-bottom:16px">আসা অর্ডার ও দরদাম</h2><div id="ordersList"></div></section>
+    <section id="tab-profile" hidden>
+      <div class="form-card"><h2 style="margin-bottom:6px">আমার প্রোফাইল ও পেমেন্ট নম্বর</h2>
+        <p class="hint" style="margin-bottom:18px">ক্রেতারা এই নম্বরে বিকাশ/নগদ করবেন। শুধু নিজের নম্বর দিন।</p>
+        <div class="fg"><label>আপনার ছবি (ক্রেতারা দেখবেন)</label>
+            <label class="upload" style="padding:14px"><span id="avText">📷 প্রোফাইল ছবি বদলান</span><input type="file" accept="image/*" hidden id="avInput"><img id="avPrev" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:50%;margin:10px auto 0;display:none"></label></div>
+        <form id="payForm">
+          <div class="fg"><label>নিজের পরিচিতি (ক্রেতারা প্রোফাইলে দেখবেন)</label><textarea class="input" name="bio" placeholder="কত বছর ধরে চাষ করছেন, কী কী ফসল ফলান, কীভাবে চাষ করেন…"></textarea></div>
+          <div class="fg"><label>উপজেলা / গ্রাম</label><input class="input" name="upazila"></div>
+          <div class="fg"><label>🟣 বিকাশ নম্বর</label><input class="input" name="bkash_number" inputmode="numeric" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"></div>
+          <div class="fg"><label>🟠 নগদ নম্বর</label><input class="input" name="nagad_number" inputmode="numeric" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"></div>
+          <button class="btn btn-primary" type="submit">সংরক্ষণ করুন</button>
+        </form></div>
+    </section>
+    <section id="tab-prices" hidden><h2 style="margin-bottom:16px">আজকের বাজারদর</h2>
+      <div class="table-wrap"><table><thead><tr><th>ফসল</th><th>বাজার</th><th>দর</th></tr></thead><tbody id="pBody"></tbody></table></div></section>
+  </main>
+</div>
+
+<script src="./js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/farmer.js"></script>
+</body>
+</html>

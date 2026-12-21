@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ফসল বাজার — Farmer-to-Buyer Agricultural Marketplace</title>
+  <meta name="theme-color" content="#146c38">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div class="container">
+  <!-- ব্যানার (নিজের ছবি: images/hero-farmer.jpg) -->
+  <section class="mbanner"><div class="mbanner-in">
+    <span class="badge">🛡️ ০% মধ্যস্বত্বভোগী কমিশন</span>
+    <h1>মাঠ থেকে সরাসরি আপনার হাতে</h1>
+    <p class="lead">কৃষক পাবেন ন্যায্য দাম, ক্রেতা পাবেন তাজা ফসল — মাঝখানে কোনো আড়তদার নেই।</p>
+    <div class="hero-actions"><a class="btn" style="background:#fff;color:var(--green-dark)" href="#list">ফসল কিনুন</a><a class="btn btn-amber" href="./login.html?role=farmer">ফসল বিক্রি করুন</a></div>
+    <div class="mstats"><div class="st"><b>০%</b><span>কমিশন</span></div><div class="st"><b>৬৪</b><span>জেলার লক্ষ্য</span></div><div class="st"><b>সরাসরি</b><span>কৃষকের সাথে যোগাযোগ</span></div></div>
+  </div></section>
+
+  <div class="mhead" id="list">
+    <h2 class="section-title" style="font-size:28px">তাজা ফসল <span class="num" id="count" style="color:var(--mute);font-size:18px;font-weight:500"></span></h2>
+    <label class="hint">সাজান: <select class="input" id="sortSel" style="display:inline-block;width:auto;height:44px"><option value="new">সবচেয়ে তাজা</option><option value="low">দাম: কম → বেশি</option><option value="high">দাম: বেশি → কম</option></select></label>
+  </div>
+  <div class="pills" id="pills"></div>
+
+  <form class="fbar" id="filterForm">
+    <input class="input" name="q" placeholder="🔍 ফসল বা কৃষক খুঁজুন">
+    <select class="input" name="district" id="fDist"></select>
+    <input class="input" type="number" min="0" name="maxPrice" placeholder="সর্বোচ্চ দাম (৳)">
+    <input class="input" type="number" min="0" name="minQty" placeholder="ন্যূনতম পরিমাণ">
+    <button class="btn btn-primary" type="submit" style="height:44px">খুঁজুন</button>
+  </form>
+
+  <div class="grid four" id="results" style="padding-bottom:64px"></div>
+</div>
+
+<script src="./js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/market.js"></script>
+</body>
+</html>

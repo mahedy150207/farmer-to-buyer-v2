@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>অ্যাডমিন প্যানেল — কৃষি বাজার</title>
+  <meta name="theme-color" content="#146c38">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div class="container dash">
+  <aside class="side" id="side">
+    <button data-tab="users" class="on">👥 ব্যবহারকারী</button>
+    <button data-tab="crops">🌾 ফসল বিজ্ঞাপন</button>
+    <button data-tab="orders">🧾 অর্ডার</button>
+    <button data-tab="prices">📊 বাজারদর</button>
+  </aside>
+  <main>
+    <div class="stats" id="stats"></div>
+    <section id="tab-users"><h2 style="margin-bottom:14px">কৃষক ও ক্রেতা</h2><div class="table-wrap"><table>
+      <thead><tr><th>নাম</th><th>ধরন</th><th>ফোন</th><th>জেলা</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody id="uBody"></tbody></table></div></section>
+    <section id="tab-crops" hidden><h2 style="margin-bottom:14px">সব বিজ্ঞাপন</h2><div class="table-wrap"><table>
+      <thead><tr><th>ফসল</th><th>কৃষক</th><th>দাম</th><th>জেলা</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody id="cBody"></tbody></table></div></section>
+    <section id="tab-orders" hidden><h2 style="margin-bottom:14px">সব অর্ডার</h2><div class="table-wrap"><table>
+      <thead><tr><th>ফসল</th><th>ক্রেতা</th><th>পরিমাণ</th><th>মোট</th><th>অবস্থা</th><th>তারিখ</th></tr></thead><tbody id="oBody"></tbody></table></div></section>
+    <section id="tab-prices" hidden><h2 style="margin-bottom:14px">বাজারদর ব্যবস্থাপনা</h2>
+      <form class="form-card" id="priceForm" style="margin-bottom:18px"><div class="row2">
+        <div class="fg"><label>ফসলের নাম</label><input class="input" name="crop_name" required></div>
+        <div class="fg"><label>বাজার/জেলা</label><select class="input" name="district" id="pDist" required></select></div>
+        <div class="fg"><label>দর (৳)</label><input class="input" type="number" name="price" min="1" step="any" required></div>
+        <div class="fg"><label>একক</label><select class="input" name="unit" id="pUnit"></select></div></div>
+        <button class="btn btn-primary" type="submit">বাজারদর যোগ করুন</button></form>
+      <div class="table-wrap"><table><thead><tr><th>ফসল</th><th>বাজার</th><th>দর</th><th></th></tr></thead><tbody id="pBody"></tbody></table></div></section>
+  </main>
+</div>
+
+<script src="./js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./js/api.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/admin.js"></script>
+</body>
+</html>
